@@ -12,6 +12,7 @@ import Users from "./pages/Users";
 import Projects from "./pages/Projects";
 import Datasets from "./pages/Datasets";
 import Experiments from "./pages/Experiments";
+import Models from "./pages/Models";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
@@ -24,11 +25,10 @@ function App() {
         <BrowserRouter>
             <Routes>
 
-                {/* Routes publiques */}
                 <Route path="/login" element={<Login />} />
+
                 <Route path="/register" element={<Register />} />
 
-                {/* Routes protégées */}
                 <Route element={<ProtectedRoute />}>
 
                     <Route element={<MainLayout />}>
@@ -53,21 +53,22 @@ function App() {
                             element={<Experiments />}
                         />
 
-                        {/* Routes Admin */}
-                        <Route element={<AdminRoute />}>
+                        <Route
+                            path="/models"
+                            element={<Models />}
+                        />
 
+                        <Route element={<AdminRoute />}>
                             <Route
                                 path="/users"
                                 element={<Users />}
                             />
-
                         </Route>
 
                     </Route>
 
                 </Route>
 
-                {/* Redirections */}
                 <Route
                     path="/"
                     element={<Navigate to="/dashboard" replace />}
