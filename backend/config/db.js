@@ -1,14 +1,23 @@
 const mongoose = require("mongoose");
 const dns = require("node:dns");
 
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// Configuration DNS uniquement en développement
+if (process.env.NODE_ENV !== "production") {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
+
         console.log("MongoDB Atlas connected successfully");
+
     } catch (error) {
-        console.error("MongoDB connection error:", error.message);
+        console.error(
+            "MongoDB connection error:",
+            error.message
+        );
+
         process.exit(1);
     }
 };

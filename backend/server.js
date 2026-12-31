@@ -19,7 +19,32 @@ const {
 
 const app = express();
 
-app.use(cors());
+app.disable("x-powered-by");
+
+// Configuration CORS
+const allowedOrigins = [
+    process.env.FRONTEND_URL
+];
+
+if (process.env.NODE_ENV !== "production") {
+    allowedOrigins.push("http://localhost:5173");
+}
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        const error = new Error("Origine non autorisée");
+        error.status = 403;
+
+        return callback(error);
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -45,7 +70,7 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 connectDB().then(() => {
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
         console.log(`ModelVault server running on port ${PORT}`);
     });
 });
