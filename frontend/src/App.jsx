@@ -13,6 +13,7 @@ import Projects from "./pages/Projects";
 import Datasets from "./pages/Datasets";
 import Experiments from "./pages/Experiments";
 import Models from "./pages/Models";
+import Profile from "./pages/Profile";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
@@ -56,6 +57,11 @@ function App() {
                         <Route
                             path="/models"
                             element={<Models />}
+                        />
+
+                        <Route
+                            path="/profile"
+                            element={<Profile />}
                         />
 
                         <Route element={<AdminRoute />}>
