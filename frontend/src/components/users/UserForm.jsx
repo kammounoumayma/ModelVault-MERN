@@ -139,8 +139,7 @@ const UserForm = ({ user, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="user-name">
-                            Nom complet
-                        </label>
+                            Nom complet <span className="required-star">*</span></label>
 
                         <input
                             id="user-name"
@@ -148,7 +147,7 @@ const UserForm = ({ user, onClose }) => {
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
-                            placeholder="Nom complet"
+                            placeholder="Saisir le nom complet"
                             required
                         />
 
@@ -157,8 +156,7 @@ const UserForm = ({ user, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="user-email">
-                            Adresse email
-                        </label>
+                            Adresse email <span className="required-star">*</span></label>
 
                         <input
                             id="user-email"
@@ -166,18 +164,19 @@ const UserForm = ({ user, onClose }) => {
                             name="email"
                             value={formData.email}
                             onChange={handleChange}
-                            placeholder="exemple@email.com"
+                            placeholder="Saisir l'adresse e-mail"
                             required
                         />
 
                     </div>
 
                     <div className="form-group">
-
-                        <label htmlFor="user-password">
-                            Mot de passe
-                        </label>
-
+<label htmlFor="user-password">
+    Mot de passe
+    {!isEditing && (
+        <span className="required-star">*</span>
+    )}
+</label>
                         <input
                             id="user-password"
                             type="password"
@@ -199,8 +198,7 @@ const UserForm = ({ user, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="user-role">
-                            Rôle
-                        </label>
+                            Rôle <span className="required-star">*</span></label>
 
                         <select
                             id="user-role"

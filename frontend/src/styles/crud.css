@@ -1000,3 +1000,9 @@
         padding: 18px;
     }
 }
+/* Indicateur des champs obligatoires */
+.required-star {
+    color: #dc2626;
+    font-weight: 600;
+    margin-left: 3px;
+}

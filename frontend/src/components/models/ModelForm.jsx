@@ -21,7 +21,7 @@ const ModelForm = ({ model, onClose }) => {
 
     const [formData, setFormData] = useState({
         name: model?.name || "",
-        version: model?.version || "1.0",
+        version: model?.version || "",
         experiment:
             model?.experiment?._id ||
             model?.experiment ||
@@ -139,33 +139,33 @@ const ModelForm = ({ model, onClose }) => {
                     )}
 
                     <div className="form-group">
-                        <label>Nom du modèle</label>
+                        <label>Nom du modèle <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
-                            placeholder="Random Forest Churn Model"
+                            placeholder="Saisir le nom du modèle"
                             required
                         />
                     </div>
 
                     <div className="form-group">
-                        <label>Version</label>
+                        <label>Version <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="version"
                             value={formData.version}
                             onChange={handleChange}
-                            placeholder="1.0"
+                            placeholder="Saisir la version"
                             required
                         />
                     </div>
 
                     <div className="form-group">
-                        <label>Expérimentation associée</label>
+                        <label>Expérimentation associée <span className="required-star">*</span></label>
 
                         <select
                             name="experiment"
@@ -195,14 +195,14 @@ const ModelForm = ({ model, onClose }) => {
                     </div>
 
                     <div className="form-group">
-                        <label>Lien du fichier modèle</label>
+                        <label>Lien du fichier modèle <span className="required-star">*</span></label>
 
                         <input
                             type="url"
                             name="artifactUrl"
                             value={formData.artifactUrl}
                             onChange={handleChange}
-                            placeholder="https://example.com/model.pkl"
+                            placeholder="Saisir l'URL du fichier modèle"
                             required
                         />
 

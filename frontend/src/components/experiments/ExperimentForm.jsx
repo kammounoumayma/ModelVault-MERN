@@ -251,14 +251,14 @@ const ExperimentForm = ({ experiment, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Nom de l'expérimentation</label>
+                        <label>Nom de l'expérimentation <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="name"
                             value={formData.name}
                             onChange={handleChange}
-                            placeholder="Ex : Random Forest Experiment"
+                            placeholder="Saisir le nom de l'expérimentation"
                             required
                         />
 
@@ -266,14 +266,14 @@ const ExperimentForm = ({ experiment, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Algorithme</label>
+                        <label>Algorithme <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="algorithm"
                             value={formData.algorithm}
                             onChange={handleChange}
-                            placeholder="Ex : Random Forest"
+                            placeholder="Saisir le nom de l'algorithme"
                             list="algorithm-options"
                             required
                         />
@@ -292,7 +292,7 @@ const ExperimentForm = ({ experiment, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Projet IA</label>
+                        <label>Projet IA <span className="required-star">*</span></label>
 
                         <select
                             name="project"
@@ -323,7 +323,7 @@ const ExperimentForm = ({ experiment, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Dataset associé</label>
+                        <label>Dataset associé <span className="required-star">*</span></label>
 
                         <select
                             name="dataset"
@@ -367,7 +367,7 @@ const ExperimentForm = ({ experiment, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Hyperparamètres (JSON)</label>
+                        <label>Hyperparamètres (JSON) <span className="required-star">*</span></label>
 
                         <textarea
                             className="json-input"
@@ -421,7 +421,7 @@ const ExperimentForm = ({ experiment, onClose }) => {
                                     step="any"
                                     value={formData[key]}
                                     onChange={handleChange}
-                                    placeholder="0.95"
+                                    placeholder="Valeur entre 0 et 1"
                                 />
 
                             </div>

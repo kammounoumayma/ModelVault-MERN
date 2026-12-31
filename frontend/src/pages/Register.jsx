@@ -96,7 +96,7 @@ const Register = () => {
                                 id="name"
                                 type="text"
                                 name="name"
-                                placeholder="Votre nom complet"
+                                placeholder="Saisir votre nom complet"
                                 value={formData.name}
                                 onChange={handleChange}
                                 autoComplete="name"
@@ -115,7 +115,7 @@ const Register = () => {
                                 id="email"
                                 type="email"
                                 name="email"
-                                placeholder="exemple@email.com"
+                               placeholder="Saisir votre adresse e-mail"
                                 value={formData.email}
                                 onChange={handleChange}
                                 autoComplete="email"
@@ -134,7 +134,7 @@ const Register = () => {
                                 id="password"
                                 type={showPassword ? "text" : "password"}
                                 name="password"
-                                placeholder="Votre mot de passe"
+                               placeholder="Saisir votre adresse e-mail"
                                 value={formData.password}
                                 onChange={handleChange}
                                 autoComplete="new-password"

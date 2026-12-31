@@ -94,7 +94,7 @@ const Login = () => {
                                 id="email"
                                 type="email"
                                 name="email"
-                                placeholder="exemple@email.com"
+                                placeholder="Saisir votre adresse e-mail"
                                 value={formData.email}
                                 onChange={handleChange}
                                 autoComplete="email"
@@ -115,7 +115,7 @@ const Login = () => {
                                 id="password"
                                 type={showPassword ? "text" : "password"}
                                 name="password"
-                                placeholder="Votre mot de passe"
+                                placeholder="Saisir votre mot de passe"
                                 value={formData.password}
                                 onChange={handleChange}
                                 autoComplete="current-password"

@@ -201,14 +201,14 @@ const ProjectForm = ({ project, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Titre du projet</label>
+                        <label>Titre du projet <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="title"
                             value={formData.title}
                             onChange={handleChange}
-                            placeholder="Ex : Fraud Detection"
+                            placeholder="Saisir le nom du projet"
                             required
                         />
 
@@ -216,13 +216,13 @@ const ProjectForm = ({ project, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Description</label>
+                        <label>Description <span className="required-star">*</span></label>
 
                         <textarea
                             name="description"
                             value={formData.description}
                             onChange={handleChange}
-                            placeholder="Description du projet IA..."
+                            placeholder="Saisir une description"
                             required
                         />
 
@@ -230,14 +230,14 @@ const ProjectForm = ({ project, onClose }) => {
 
                     <div className="form-group">
 
-                        <label>Domaine</label>
+                        <label>Domaine <span className="required-star">*</span></label>
 
                         <input
                             type="text"
                             name="domain"
                             value={formData.domain}
                             onChange={handleChange}
-                            placeholder="Ex : Machine Learning"
+                            placeholder="Saisir le domaine du projet"
                             required
                         />
 

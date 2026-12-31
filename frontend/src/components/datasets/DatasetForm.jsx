@@ -26,7 +26,7 @@ const DatasetForm = ({ dataset, onClose }) => {
         format: dataset?.format || "CSV",
         rows: dataset?.rows ?? "",
         columns: dataset?.columns ?? "",
-        version: dataset?.version || "1.0"
+        version: dataset?.version || ""
     });
 
     const handleChange = (e) => {
@@ -154,16 +154,16 @@ const DatasetForm = ({ dataset, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="dataset-name">
-                            Nom du dataset
-                        </label>
+                            Nom du dataset <span className="required-star">*</span></label>
 
                         <input
                             id="dataset-name"
                             type="text"
                             name="name"
                             value={formData.name}
+                            placeholder="Saisir le nom du dataset"
                             onChange={handleChange}
-                            placeholder="Ex : Fraud Detection Dataset"
+                            
                             required
                         />
 
@@ -172,15 +172,14 @@ const DatasetForm = ({ dataset, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="dataset-description">
-                            Description
-                        </label>
+                            Description <span className="required-star">*</span></label>
 
                         <textarea
                             id="dataset-description"
                             name="description"
                             value={formData.description}
                             onChange={handleChange}
-                            placeholder="Description du jeu de données..."
+                            placeholder="Saisir une description"
                             required
                         />
 
@@ -189,8 +188,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="dataset-source">
-                            Source
-                        </label>
+                            Source <span className="required-star">*</span></label>
 
                         <input
                             id="dataset-source"
@@ -198,7 +196,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                             name="source"
                             value={formData.source}
                             onChange={handleChange}
-                            placeholder="Ex : Kaggle"
+                            placeholder="Saisir la source des données"
                             required
                         />
 
@@ -207,8 +205,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="dataset-format">
-                            Format
-                        </label>
+                            Format <span className="required-star">*</span></label>
 
                         <select
                             id="dataset-format"
@@ -239,8 +236,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                         <div className="form-group">
 
                             <label htmlFor="dataset-rows">
-                                Nombre de lignes
-                            </label>
+                                Nombre de lignes <span className="required-star">*</span></label>
 
                             <input
                                 id="dataset-rows"
@@ -250,7 +246,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                                 step="1"
                                 value={formData.rows}
                                 onChange={handleChange}
-                                placeholder="1000"
+                                placeholder="Nombre de lignes"
                                 required
                             />
 
@@ -259,8 +255,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                         <div className="form-group">
 
                             <label htmlFor="dataset-columns">
-                                Nombre de colonnes
-                            </label>
+                                Nombre de colonnes <span className="required-star">*</span></label>
 
                             <input
                                 id="dataset-columns"
@@ -270,7 +265,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                                 step="1"
                                 value={formData.columns}
                                 onChange={handleChange}
-                                placeholder="15"
+                                placeholder="Nombre de colonnes"
                                 required
                             />
 
@@ -281,8 +276,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                     <div className="form-group">
 
                         <label htmlFor="dataset-version">
-                            Version
-                        </label>
+                            Version <span className="required-star">*</span></label>
 
                         <input
                             id="dataset-version"
@@ -290,7 +284,7 @@ const DatasetForm = ({ dataset, onClose }) => {
                             name="version"
                             value={formData.version}
                             onChange={handleChange}
-                            placeholder="Ex : 1.0"
+                            placeholder="Saisir la version"
                             required
                         />
 
