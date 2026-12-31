@@ -8,8 +8,11 @@ import {
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import Users from "./pages/Users";
+import Projects from "./pages/Projects";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
+import AdminRoute from "./routes/AdminRoute";
 import MainLayout from "./layouts/MainLayout";
 
 import "./styles/auth.css";
@@ -32,6 +35,21 @@ function App() {
                             path="/dashboard"
                             element={<Dashboard />}
                         />
+
+                        <Route
+                            path="/projects"
+                            element={<Projects />}
+                        />
+
+                        {/* Routes Admin */}
+                        <Route element={<AdminRoute />}>
+
+                            <Route
+                                path="/users"
+                                element={<Users />}
+                            />
+
+                        </Route>
 
                     </Route>
 

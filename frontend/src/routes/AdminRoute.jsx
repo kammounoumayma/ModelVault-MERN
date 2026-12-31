@@ -1,12 +1,13 @@
-import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const AdminRoute = () => {
-    const { user, token } = useSelector(
-        (state) => state.auth
+
+    const user = useSelector(
+        (state) => state.auth.user
     );
 
-    if (!token || !user) {
+    if (!user) {
         return <Navigate to="/login" replace />;
     }
 
