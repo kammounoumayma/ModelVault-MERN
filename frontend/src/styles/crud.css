@@ -562,3 +562,160 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Gestion des expérimentations */
+
+.experiments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 22px;
+}
+
+.experiment-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.experiment-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.experiment-header h3 {
+    font-size: 17px;
+    color: #10182e;
+    margin: 0 0 8px;
+}
+
+.experiment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff4df;
+    color: #d97706;
+}
+
+.algorithm-badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #7355cc;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.experiment-info {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.experiment-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 8px 0;
+}
+
+.experiment-card h4 {
+    font-size: 14px;
+    color: #10182e;
+    margin: 18px 0 12px;
+}
+
+.experiment-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.metric-item {
+    background: #f5f6fa;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.metric-item span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.metric-item strong {
+    color: #7355cc;
+    font-size: 24px;
+}
+
+.parameters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.parameter-badge {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.experiment-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 600px) {
+    .experiments-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-card {
+        padding: 15px;
+    }
+}
+
+/* Formulaire des expérimentations */
+
+.experiment-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.json-input {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #f8fafc;
+    resize: vertical;
+}
+
+.form-help {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.form-section-title {
+    color: #10182e;
+    font-size: 15px;
+    margin: 8px 0;
+}
