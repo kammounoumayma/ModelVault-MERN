@@ -10,6 +10,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Users from "./pages/Users";
 import Projects from "./pages/Projects";
+import Datasets from "./pages/Datasets";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AdminRoute from "./routes/AdminRoute";
@@ -39,6 +40,11 @@ function App() {
                         <Route
                             path="/projects"
                             element={<Projects />}
+                        />
+
+                        <Route
+                            path="/datasets"
+                            element={<Datasets />}
                         />
 
                         {/* Routes Admin */}
