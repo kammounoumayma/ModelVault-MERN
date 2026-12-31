@@ -8,6 +8,7 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const datasetRoutes = require("./routes/datasetRoutes");
+const experimentRoutes = require("./routes/experimentRoutes");
 
 const {
     notFound,
@@ -30,6 +31,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/datasets", datasetRoutes);
+app.use("/api/experiments", experimentRoutes);
 
 // Gestion des erreurs
 app.use(notFound);
