@@ -1,0 +1,56 @@
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
+
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+
+import ProtectedRoute from "./routes/ProtectedRoute";
+import MainLayout from "./layouts/MainLayout";
+
+import "./styles/auth.css";
+
+function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+
+                {/* Routes publiques */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+
+                {/* Routes protégées */}
+                <Route element={<ProtectedRoute />}>
+
+                    <Route element={<MainLayout />}>
+
+                        <Route
+                            path="/dashboard"
+                            element={<Dashboard />}
+                        />
+
+                    </Route>
+
+                </Route>
+
+                {/* Redirections */}
+                <Route
+                    path="/"
+                    element={<Navigate to="/dashboard" replace />}
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/" replace />}
+                />
+
+            </Routes>
+        </BrowserRouter>
+    );
+}
+
+export default App;
